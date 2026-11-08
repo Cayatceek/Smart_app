@@ -1,16 +1,43 @@
-# mi_band_app
+# Mi Band Master
 
-A new Flutter project.
+Экспериментальное Flutter-приложение для подключения к Bluetooth Low Energy устройствам и отображения данных фитнес-браслета.
 
-## Getting Started
+## Что находится в проекте
 
-This project is a starting point for a Flutter application.
+- Экраны подключения, данных, статистики и настроек.
+- BLE-сервисы для обнаружения характеристик устройства.
+- Чтение уровня заряда и подписка на данные пульса.
+- Управление состоянием через Provider и графики на fl_chart.
 
-A few resources to get you started if this is your first Flutter project:
+## Стек
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Flutter, Dart 3, Provider, flutter_blue_plus, flutter_reactive_ble и fl_chart.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Запуск
+
+Установите Flutter с Dart, совместимым с диапазоном в [pubspec.yaml](pubspec.yaml), и Android SDK. Для BLE используйте физическое Android-устройство с включённым Bluetooth и необходимыми разрешениями.
+
+```bash
+flutter pub get
+flutter run
+```
+
+## Проверки
+
+```bash
+flutter analyze
+flutter test
+```
+
+Это команды для локальной проверки, а не заявление о прохождении тестов.
+
+## Структура
+
+- [lib/screens](lib/screens/) — экраны.
+- [lib/providers](lib/providers/) — состояние приложения.
+- [lib/services](lib/services/) — взаимодействие с BLE.
+- [lib/widgets](lib/widgets/) — карточки и графики.
+
+## Ограничения
+
+Проект находится на стадии прототипа. Совместимость с конкретными поколениями Mi Band не подтверждена: обнаружение стандартных BLE-характеристик не заменяет протокол авторизации производителя. Наличие Windows-проекта не гарантирует работу BLE на Windows. Показания приложения не предназначены для медицинской диагностики.
